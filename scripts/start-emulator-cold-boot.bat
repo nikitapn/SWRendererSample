@@ -3,7 +3,7 @@ REM ============================================
 REM Android Emulator Cold Boot Script
 REM ============================================
 
-SETLOCAL
+SETLOCAL EnableDelayedExpansion
 
 REM Set Android SDK path (adjust if your SDK is in a different location)
 SET ANDROID_SDK=C:\Users\nikita\AppData\Local\Android\Sdk
@@ -32,27 +32,49 @@ if not exist "%EMULATOR_PATH%\emulator.exe" (
 REM List available AVDs
 echo Available AVDs:
 echo ----------------------------------------
-"%EMULATOR_PATH%\emulator.exe" -list-avds
+
+REM Create temporary file to store AVDs
+set TEMP_AVD_LIST=%TEMP%\avd_list_%RANDOM%.txt
+"%EMULATOR_PATH%\emulator.exe" -list-avds > "%TEMP_AVD_LIST%"
+
+REM Display numbered list
+set /a COUNT=0
+for /f "delims=" %%i in (%TEMP_AVD_LIST%) do (
+    set /a COUNT+=1
+    echo !COUNT!. %%i
+    set AVD_!COUNT!=%%i
+)
+
+if %COUNT% EQU 0 (
+    echo No AVDs found! Please create one in Android Studio.
+    del "%TEMP_AVD_LIST%"
+    pause
+    exit /b 1
+)
+
 echo ----------------------------------------
 echo.
 
-REM Prompt for AVD name or use default
-SET /P AVD_NAME="Enter AVD name (or press Enter to use first available): "
+REM Prompt for AVD number or use default
+SET /P CHOICE="Enter AVD number (1-%COUNT%, or press Enter for #1): "
 
-REM If no name provided, get the first AVD
-if "%AVD_NAME%"=="" (
-    for /f "delims=" %%i in ('"%EMULATOR_PATH%\emulator.exe" -list-avds') do (
-        SET AVD_NAME=%%i
-        goto :found_avd
-    )
-    :found_avd
-    if "%AVD_NAME%"=="" (
-        echo ERROR: No AVDs found. Please create one in Android Studio.
-        pause
-        exit /b 1
-    )
-    echo Using AVD: %AVD_NAME%
+REM If no choice provided, use the first AVD
+if "%CHOICE%"=="" (
+    set CHOICE=1
+    echo Using AVD #1: !AVD_1!
 )
+
+REM Get the AVD name from the choice
+set AVD_NAME=!AVD_%CHOICE%!
+
+if "%AVD_NAME%"=="" (
+    echo ERROR: Invalid selection
+    del "%TEMP_AVD_LIST%"
+    pause
+    exit /b 1
+)
+
+del "%TEMP_AVD_LIST%"
 
 echo.
 echo Starting emulator with COLD BOOT: %AVD_NAME%
