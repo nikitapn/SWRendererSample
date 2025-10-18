@@ -1,3 +1,4 @@
 [submodule "external/SDL"]
 	path = external/SDL
-	url = https://github.com/nikitapn/SDL
+	url = git@github.com:nikitapn/SDL.git
+	branch = android-software-renderer-no-egl

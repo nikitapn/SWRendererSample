@@ -45,7 +45,7 @@ extern "C" int SDL_main(int argc, char* argv[]) {
     LOGI("Window created successfully");
     
     // Create a renderer
-    SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
+    SDL_Renderer* renderer = SDL_CreateRenderer(window, "android_soft");
     if (!renderer) {
         LOGE("Failed to create renderer: %s", SDL_GetError());
         SDL_DestroyWindow(window);
@@ -79,7 +79,7 @@ extern "C" int SDL_main(int argc, char* argv[]) {
         
         // Draw a simple rectangle
         SDL_FRect rect = { 100, 100, 200, 200 };
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+        SDL_SetRenderDrawColor(renderer, 0, 255, 0, 255);
         SDL_RenderFillRect(renderer, &rect);
         
         // Present

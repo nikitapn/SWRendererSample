@@ -2,6 +2,9 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project("swrenderersample")
 
+#Enable compile_commands.json generation
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 # Set SDL path - use PROJECT_SOURCE_DIR which points to app/src/main/cpp
 get_filename_component(APP_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../../.." ABSOLUTE)
 get_filename_component(PROJECT_ROOT "${APP_DIR}/.." ABSOLUTE)

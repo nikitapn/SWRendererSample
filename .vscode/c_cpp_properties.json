@@ -1,0 +1,50 @@
+{
+    "configurations": [
+        {
+            "name": "Android ARM64",
+            "includePath": [
+                "${workspaceFolder}/app/src/main/cpp",
+                "${workspaceFolder}/external/SDL/include",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/android",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1"
+            ],
+            // "defines": [
+            //     "ANDROID",
+            //     "__ANDROID__",
+            //     "__ANDROID_API__=29",
+            //     "__arm64__",
+            //     "__aarch64__"
+            // ],
+            "compilerPath": "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-clang-arm64",
+            "compileCommands": "${workspaceFolder}/compile_commands.json",
+            "configurationProvider": "ms-vscode.cmake-tools"
+        },
+        {
+            "name": "Android x86",
+            "includePath": [
+                "${workspaceFolder}/app/src/main/cpp",
+                "${workspaceFolder}/external/SDL/include",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/android",
+                "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/c++/v1"
+            ],
+            // "defines": [
+            //     "ANDROID",
+            //     "__ANDROID__",
+            //     "__ANDROID_API__=29",
+            //     "__i386__"
+            // ],
+            "compilerPath": "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++",
+            "cStandard": "c17",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "linux-clang-x86",
+            "compileCommands": "${workspaceFolder}/compile_commands.json",
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ],
+    "version": 4
+}

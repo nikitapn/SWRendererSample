@@ -1,0 +1,20 @@
+{
+  "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+  "C_Cpp.default.compileCommands": "${workspaceFolder}/compile_commands.json",
+  "C_Cpp.default.includePath": [
+    "${workspaceFolder}/app/src/main/cpp",
+    "${workspaceFolder}/external/SDL/include",
+    "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include",
+    "${env:HOME}/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/include/android"
+  ],
+  "C_Cpp.default.defines": [
+    "ANDROID",
+    "__ANDROID_API__=29"
+  ],
+  "files.associations": {
+    "*.h": "c",
+    "*.cpp": "cpp",
+    "sdl.h": "c",
+    "log.h": "c"
+  }
+}

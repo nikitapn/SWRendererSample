@@ -20,12 +20,13 @@ android {
         externalNativeBuild {
             cmake {
                 arguments += "-DANDROID_STL=c++_shared"
+                arguments += "-DSDL_OPENGLES=OFF"
                 cFlags += "-DSDL_PLATFORM_ANDROID=1"
             }
         }
         ndk {
-            // abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-            abiFilters += listOf("x86")
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+            // abiFilters += listOf("x86")
         }
     }
 
