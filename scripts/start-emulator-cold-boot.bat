@@ -33,13 +33,9 @@ REM List available AVDs
 echo Available AVDs:
 echo ----------------------------------------
 
-REM Create temporary file to store AVDs
-set TEMP_AVD_LIST=%TEMP%\avd_list_%RANDOM%.txt
-"%EMULATOR_PATH%\emulator.exe" -list-avds > "%TEMP_AVD_LIST%"
-
-REM Display numbered list
+REM Display numbered list directly from command output
 set /a COUNT=0
-for /f "delims=" %%i in (%TEMP_AVD_LIST%) do (
+for /f "delims=" %%i in ('"%EMULATOR_PATH%\emulator.exe" -list-avds 2^>nul') do (
     set /a COUNT+=1
     echo !COUNT!. %%i
     set AVD_!COUNT!=%%i
@@ -47,7 +43,6 @@ for /f "delims=" %%i in (%TEMP_AVD_LIST%) do (
 
 if %COUNT% EQU 0 (
     echo No AVDs found! Please create one in Android Studio.
-    del "%TEMP_AVD_LIST%"
     pause
     exit /b 1
 )
@@ -69,12 +64,9 @@ set AVD_NAME=!AVD_%CHOICE%!
 
 if "%AVD_NAME%"=="" (
     echo ERROR: Invalid selection
-    del "%TEMP_AVD_LIST%"
     pause
     exit /b 1
 )
-
-del "%TEMP_AVD_LIST%"
 
 echo.
 echo Starting emulator with COLD BOOT: %AVD_NAME%
