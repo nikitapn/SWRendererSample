@@ -12,8 +12,9 @@ message(STATUS "SDL_DIR: ${SDL_DIR}")
 # Add SDL3 as a subdirectory
 add_subdirectory(${SDL_DIR} ${CMAKE_CURRENT_BINARY_DIR}/SDL3)
 
-# Create your native library
-add_library(${CMAKE_PROJECT_NAME} SHARED
+# Create your native library - MUST be named "main" for SDL to find it
+# This creates libmain.so which SDL looks for by default
+add_library(main SHARED
         native-lib.cpp)
 
 # Find required libraries
@@ -21,11 +22,11 @@ find_library(log-lib log)
 find_library(android-lib android)
 
 # Link SDL3 and other libraries
-target_link_libraries(${CMAKE_PROJECT_NAME}
-        SDL3::SDL3
+target_link_libraries(main
+        SDL3::SDL3-shared
         ${log-lib}
         ${android-lib})
 
 # Include SDL3 headers
-target_include_directories(${CMAKE_PROJECT_NAME} PRIVATE
+target_include_directories(main PRIVATE
         ${SDL_DIR}/include)
