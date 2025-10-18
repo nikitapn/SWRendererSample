@@ -21,5 +21,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "SW Renderer Sample"
 include(":app")
-include(":SDL")
-project(":SDL").projectDir = file("external/SDL/android-project/app")
